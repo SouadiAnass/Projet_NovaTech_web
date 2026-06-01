@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaTech - Agence Web & Technologie</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bleu:      #0a66c2;
+            --noir:      #0d1117;
+            --gris:      #f5f7fa;
+            --orange:    #f97316;
+            --blanc:     #ffffff;
+            --texte:     #333333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: var(--texte);
+            background-color: var(--blanc);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; }
+
+        h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 50px;
+            color: var(--noir);
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--bleu);
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 80px;
+            background-color: var(--noir);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--blanc);
+        }
+
+        .logo span { color: var(--bleu); }
+
+        nav ul { list-style: none; display: flex; gap: 30px; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #cccccc;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover { color: var(--bleu); }
+
+        .bouton {
+            display: inline-block;
+            background-color: var(--bleu);
+            color: var(--blanc);
+            padding: 13px 32px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            text-decoration: none;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+
+        .bouton:hover { background-color: var(--orange); transform: scale(1.05); }
+        .bouton:active { transform: scale(0.97); }
+
+        .bouton-secondaire {
+            background-color: transparent;
+            border: 2px solid var(--blanc);
+            margin-left: 15px;
+        }
+
+        .bouton-secondaire:hover { background-color: var(--blanc); color: var(--noir); }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 100px 80px;
+            background: linear-gradient(135deg, var(--noir), #0d2a4a);
+            color: var(--blanc);
+            animation: fadein 1s ease;
+        }
+
+        .hero-contenu { flex: 1; }
+
+        .hero-tag {
+            background-color: rgba(10,102,194,0.2);
+            color: #60a5fa;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            border: 1px solid rgba(10,102,194,0.4);
+        }
+
+        .hero h1 { font-size: 3.2rem; line-height: 1.2; margin-bottom: 20px; }
+        .hero h1 span { color: var(--bleu); }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: #a0aec0;
+            margin-bottom: 35px;
+            max-width: 500px;
+        }
+
+        .hero-visuel { flex: 1; display: flex; justify-content: flex-end; }
+
+        .code-card {
+            background-color: #1e2a3a;
+            border-radius: 12px;
+            padding: 30px 40px;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            line-height: 2;
+            border: 1px solid #2d3f55;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .c1 { color: #60a5fa; }
+        .c2 { color: #34d399; }
+        .c3 { color: #f472b6; }
+        .c4 { color: #fbbf24; font-weight: bold; }
+        .c5 { color: #6b7280; font-style: italic; }
+
+        .apropos { padding: 90px 80px; background-color: var(--blanc); }
+
+        .apropos-contenu {
+            display: flex;
+            gap: 70px;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .apropos-texte { flex: 1; }
+        .apropos-texte p { margin-bottom: 15px; color: #555; }
+
+        .stats { display: flex; gap: 30px; margin-top: 30px; }
+
+        .stat {
+            text-align: center;
+            background-color: var(--gris);
+            padding: 20px 25px;
+            border-radius: 10px;
+            flex: 1;
+            transition: transform 0.3s;
+        }
+
+        .stat:hover { transform: translateY(-5px); }
+        .stat h3 { font-size: 2rem; color: var(--bleu); margin-bottom: 5px; }
+        .stat p { font-size: 0.85rem; color: #666; }
+
+        .logo-grand {
+            width: 200px;
+            height: 200px;
+            border-radius: 20px;
+            background: linear-gradient(135deg, var(--bleu), var(--orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            color: var(--blanc);
+            box-shadow: 0 15px 40px rgba(10,102,194,0.3);
+        }
+
+        .logo-grand span { color: #fbbf24; }
+
+        .services { padding: 90px 80px; background-color: var(--gris); }
+
+        .services-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .carte-service {
+            background-color: var(--blanc);
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid transparent;
+        }
+
+        .carte-service:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(10,102,194,0.12);
+            border-top-color: var(--bleu);
+        }
+
+        .service-icone { font-size: 2.8rem; margin-bottom: 15px; }
+        .carte-service h3 { font-size: 1.1rem; margin-bottom: 10px; color: var(--noir); }
+        .carte-service p { font-size: 0.9rem; color: #666; }
+
+        .projets { padding: 90px 80px; background-color: var(--blanc); }
+
+        .projets-grille {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .carte-projet {
+            background-color: var(--gris);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .carte-projet:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(10,102,194,0.12);
+        }
+
+        .carte-top { font-size: 2.5rem; margin-bottom: 15px; }
+        .carte-projet h3 { font-size: 1.05rem; margin-bottom: 10px; color: var(--noir); }
+        .carte-projet p { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+
+        .tag {
+            display: inline-block;
+            background-color: #dbeafe;
+            color: var(--bleu);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 3px 2px;
+        }
+
+        .convertisseur { padding: 90px 80px; background-color: var(--gris); text-align: center; }
+        .sous-titre { color: #666; margin-bottom: 35px; }
+
+        .convertisseur-boite {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: var(--blanc);
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .champ-input { margin-bottom: 20px; text-align: left; }
+
+        .champ-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--noir);
+        }
+
+        .champ-input input, .champ input, .champ textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--blanc);
+            transition: border-color 0.3s;
+            resize: vertical;
+        }
+
+        .champ-input input:focus, .champ input:focus, .champ textarea:focus {
+            outline: none;
+            border-color: var(--bleu);
+        }
+
+        .resultat {
+            margin-top: 25px;
+            background-color: var(--gris);
+            padding: 20px 25px;
+            border-radius: 10px;
+            border-left: 4px solid var(--bleu);
+            text-align: left;
+            animation: fadein 0.5s ease;
+        }
+
+        .resultat h3 { margin-bottom: 12px; color: var(--noir); }
+        .resultat p { margin: 8px 0; }
+        .resultat strong { color: var(--bleu); font-size: 1.1rem; }
+
+        .erreur {
+            margin-top: 20px;
+            background-color: #fee2e2;
+            color: #dc2626;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+
+        .contact { padding: 90px 80px; background-color: var(--blanc); }
+
+        .contact-wrapper {
+            display: flex;
+            gap: 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .contact-info {
+            flex: 1;
+            background-color: var(--noir);
+            color: var(--blanc);
+            padding: 40px 30px;
+            border-radius: 12px;
+        }
+
+        .contact-info h3 { font-size: 1.4rem; margin-bottom: 25px; color: var(--bleu); }
+        .contact-info p { margin-bottom: 15px; color: #a0aec0; }
+
+        .formulaire-boite { flex: 2; background-color: var(--gris); padding: 40px; border-radius: 12px; }
+
+        .champ { margin-bottom: 18px; }
+
+        .champ label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 500;
+            color: var(--noir);
+        }
+
+        footer {
+            background-color: var(--noir);
+            color: #a0aec0;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--blanc);
+            margin-bottom: 10px;
+        }
+
+        .footer-logo span { color: var(--bleu); }
+        .footer-contenu p { margin: 6px 0; }
+
+        .footer-copy {
+            margin-top: 20px;
+            border-top: 1px solid #1e2a3a;
+            padding-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        @keyframes fadein {
+            from { opacity: 0; transform: translateY(-15px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; padding: 15px 20px; gap: 12px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 12px; }
+            .hero { flex-direction: column; padding: 60px 20px; text-align: center; }
+            .hero h1 { font-size: 2rem; }
+            .hero-visuel { display: none; }
+            .bouton-secondaire { margin-left: 0; margin-top: 10px; }
+            .apropos { padding: 60px 20px; }
+            .apropos-contenu { flex-direction: column; text-align: center; }
+            .stats { flex-direction: column; }
+            .services { padding: 60px 20px; }
+            .services-grille { grid-template-columns: 1fr; }
+            .projets { padding: 60px 20px; }
+            .projets-grille { grid-template-columns: 1fr; }
+            .convertisseur { padding: 60px 20px; }
+            .contact { padding: 60px 20px; }
+            .contact-wrapper { flex-direction: column; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.6rem; }
+            h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Nova<span>Tech</span></div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projets">Projets</a></li>
+                <li><a href="#convertisseur">Devis</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="accueil" class="hero">
+            <div class="hero-contenu">
+                <p class="hero-tag">🚀 Agence Web & Technologie au Maroc</p>
+                <h1>Votre Vision,<br><span>Notre Code</span></h1>
+                <p class="hero-desc">Nous créons des sites web modernes, des applications sur mesure et des solutions digitales pour booster votre business.</p>
+                <div class="hero-boutons">
+                    <a href="#services" class="bouton">Nos Services</a>
+                    <a href="#contact" class="bouton bouton-secondaire">Contactez-nous</a>
+                </div>
+            </div>
+            <div class="hero-visuel">
+                <div class="code-card">
+                    <p><span class="c1">&lt;html&gt;</span></p>
+                    <p>&nbsp;&nbsp;<span class="c2">&lt;body&gt;</span></p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c3">&lt;h1&gt;</span><span class="c4">NovaTech</span><span class="c3">&lt;/h1&gt;</span></p>
+                    <p>&nbsp;&nbsp;&nbsp;&nbsp;<span class="c5">// Votre succès digital</span></p>
+                    <p>&nbsp;&nbsp;<span class="c2">&lt;/body&gt;</span></p>
+                    <p><span class="c1">&lt;/html&gt;</span></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="apropos" class="apropos">
+            <h2>À Propos de NovaTech</h2>
+            <div class="apropos-contenu">
+                <div class="apropos-texte">
+                    <p>NovaTech est une agence web marocaine fondée par des passionnés de technologie. Nous aidons les entreprises à se digitaliser avec des solutions modernes, rapides et abordables.</p>
+                    <p>Notre équipe maîtrise les dernières technologies du web pour vous livrer des projets de qualité dans les délais convenus.</p>
+                    <div class="stats">
+                        <div class="stat"><h3>50+</h3><p>Projets livrés</p></div>
+                        <div class="stat"><h3>30+</h3><p>Clients satisfaits</p></div>
+                        <div class="stat"><h3>3+</h3><p>Ans d'expérience</p></div>
+                    </div>
+                </div>
+                <div class="apropos-image">
+                    <div class="logo-grand">N<span>T</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <h2>Nos Services</h2>
+            <div class="services-grille">
+                <div class="carte-service"><div class="service-icone">🌐</div><h3>Création de Sites Web</h3><p>Sites vitrines, portfolios, blogs — modernes, rapides et responsive.</p></div>
+                <div class="carte-service"><div class="service-icone">🛒</div><h3>E-Commerce</h3><p>Boutiques en ligne avec gestion produits, paiements et livraisons.</p></div>
+                <div class="carte-service"><div class="service-icone">📱</div><h3>Applications Mobile</h3><p>Applications Android et iOS sur mesure pour votre activité.</p></div>
+                <div class="carte-service"><div class="service-icone">🎨</div><h3>Design UI/UX</h3><p>Interfaces élégantes et intuitives pour une expérience optimale.</p></div>
+                <div class="carte-service"><div class="service-icone">📈</div><h3>SEO & Marketing</h3><p>Référencement naturel pour booster votre visibilité en ligne.</p></div>
+                <div class="carte-service"><div class="service-icone">🔧</div><h3>Maintenance</h3><p>Support technique et mises à jour continues de vos projets.</p></div>
+            </div>
+        </section>
+
+        <section id="projets" class="projets">
+            <h2>Nos Réalisations</h2>
+            <div class="projets-grille">
+                <article class="carte-projet">
+                    <div class="carte-top">🏪</div>
+                    <h3>Site Vitrine - Boutique Marrakech</h3>
+                    <p>Site web complet pour une boutique de vêtements avec galerie photos et formulaire de commande.</p>
+                    <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+                </article>
+                <article class="carte-projet">
+                    <div class="carte-top">🍕</div>
+                    <h3>Application - Restaurant Casablanca</h3>
+                    <p>Application web de gestion des réservations et commandes en ligne pour un restaurant.</p>
+                    <span class="tag">React</span><span class="tag">Node.js</span>
+                </article>
+                <article class="carte-projet">
+                    <div class="carte-top">🏥</div>
+                    <h3>Portail - Clinique Médicale</h3>
+                    <p>Système de prise de rendez-vous en ligne avec tableau de bord pour les médecins.</p>
+                    <span class="tag">PHP</span><span class="tag">MySQL</span>
+                </article>
+            </div>
+        </section>
+
+        <section id="convertisseur" class="convertisseur">
+            <h2>💱 Convertisseur de Devise</h2>
+            <p class="sous-titre">Estimez le coût de votre projet dans votre devise</p>
+            <div class="convertisseur-boite">
+                <div class="champ-input">
+                    <label for="montant">Montant en Dirhams (MAD) :</label>
+                    <input type="number" id="montant" placeholder="Ex: 5000">
+                </div>
+                <button onclick="convertirDevise()" class="bouton">Convertir</button>
+                <div id="resultat-devise" class="resultat" style="display:none;">
+                    <h3>Résultats :</h3>
+                    <p>🇲🇦 Dirham : <strong id="res-mad"></strong> MAD</p>
+                    <p>🇪🇺 Euro : <strong id="res-eur"></strong> EUR</p>
+                    <p>🇺🇸 Dollar : <strong id="res-usd"></strong> USD</p>
+                    <p>🇬🇧 Livre Sterling : <strong id="res-gbp"></strong> GBP</p>
+                </div>
+                <div id="erreur-devise" class="erreur" style="display:none;">
+                    ⚠️ Veuillez entrer un montant valide !
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contactez-nous</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>NovaTech Agency</h3>
+                    <p>📍 Casablanca, Maroc</p>
+                    <p>📞 +212 6XX XXX XXX</p>
+                    <p>📧 contact@novatech.ma</p>
+                    <p>🕒 Lun - Ven : 9h00 - 18h00</p>
+                </div>
+                <div class="formulaire-boite">
+                    <form>
+                        <div class="champ">
+                            <label for="nom">Nom complet :</label>
+                            <input type="text" id="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="champ">
+                            <label for="email">Email :</label>
+                            <input type="email" id="email" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="champ">
+                            <label for="telephone">Téléphone :</label>
+                            <input type="tel" id="telephone" placeholder="+212 6XX XXX XXX">
+                        </div>
+                        <div class="champ">
+                            <label for="sujet">Sujet :</label>
+                            <input type="text" id="sujet" placeholder="Ex: Création de site web" required>
+                        </div>
+                        <div class="champ">
+                            <label for="message">Message :</label>
+                            <textarea id="message" rows="4" placeholder="Décrivez votre projet..." required></textarea>
+                        </div>
+                        <button type="submit" class="bouton">Envoyer la demande</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-contenu">
+            <div class="footer-logo">Nova<span>Tech</span></div>
+            <p>Votre partenaire digital de confiance au Maroc</p>
+            <p>Réalisé par : <strong>Anass Souadi</strong> — BTS1 DAIA 2026</p>
+        </div>
+        <p class="footer-copy">© 2026 NovaTech. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        var TAUX_EUR = 0.092;
+        var TAUX_USD = 0.099;
+        var TAUX_GBP = 0.079;
+
+        function convertirDevise() {
+            var valeur = document.getElementById("montant").value;
+            document.getElementById("resultat-devise").style.display = "none";
+            document.getElementById("erreur-devise").style.display = "none";
+
+            if (valeur === "" || isNaN(parseFloat(valeur)) || parseFloat(valeur) <= 0) {
+                document.getElementById("erreur-devise").style.display = "block";
+                return;
+            }
+
+            var montant = parseFloat(valeur);
+            document.getElementById("res-mad").textContent = montant.toFixed(2);
+            document.getElementById("res-eur").textContent = (montant * TAUX_EUR).toFixed(2);
+            document.getElementById("res-usd").textContent = (montant * TAUX_USD).toFixed(2);
+            document.getElementById("res-gbp").textContent = (montant * TAUX_GBP).toFixed(2);
+            document.getElementById("resultat-devise").style.display = "block";
+        }
+
+        document.getElementById("montant").addEventListener("keypress", function(e) {
+            if (e.key === "Enter") convertirDevise();
+        });
+    </script>
+
+</body>
+</html>
